@@ -1,0 +1,85 @@
+# =====================================================
+# Core Application Framework
+# =====================================================
+streamlit==1.31.0
+streamlit-option-menu==0.3.12
+
+# =====================================================
+# Data Processing & I/O
+# =====================================================
+pandas==2.2.0
+numpy==1.26.3
+scipy==1.12.0
+openpyxl==3.1.2
+
+# =====================================================
+# Visualization
+# =====================================================
+plotly==5.18.0
+matplotlib==3.8.2
+seaborn==0.13.1
+altair==5.2.0
+
+# =====================================================
+# Machine Learning
+# =====================================================
+scikit-learn==1.4.0
+xgboost==2.0.3
+imbalanced-learn==0.12.0
+statsmodels==0.14.1
+
+# =====================================================
+# Synthetic & Test Data
+# =====================================================
+faker==22.6.0
+
+# =====================================================
+# Database & Persistence
+# =====================================================
+sqlalchemy==2.0.25
+pyarrow==14.0.1                     # Arrow / Parquet backend
+fastparquet==2023.10.1              # High-performance Parquet I/O
+avro-python3==1.10.2                # Avro file format support
+
+# =====================================================
+# Distributed & Parallel Computing
+# =====================================================
+dask[complete]==2023.12.1           # Includes distributed, dataframe, diagnostics
+dask-ml==2023.3.24                  # Scalable ML algorithms
+
+# Optional: Spark Ecosystem (Heavyweight)
+# pyspark==3.5.0
+# delta-spark==3.0.0
+
+# =====================================================
+# Data Validation & Quality
+# =====================================================
+great-expectations==0.18.8          # Data quality & validation framework
+pandera==0.17.2                    # DataFrame schema validation
+
+# =====================================================
+# Performance Optimization
+# =====================================================
+numba==0.58.1                      # JIT compilation
+bottleneck==1.3.7                  # Optimized NumPy routines
+
+# =====================================================
+# Compression & Serialization
+# =====================================================
+python-snappy==0.6.1
+lz4==4.3.2
+zstandard==0.22.0
+
+# =====================================================
+# Utilities
+# =====================================================
+pyyaml==6.0.1
+python-dateutil==2.8.2
+pytz==2024.1
+tqdm==4.66.1
+
+# =====================================================
+# Monitoring & Profiling
+# =====================================================
+memory-profiler==0.61.0
+psutil==5.9.6

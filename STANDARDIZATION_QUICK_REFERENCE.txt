@@ -1,0 +1,313 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║              DATA STANDARDIZATION & COLUMN MAPPING - QUICK REFERENCE         ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+🎯 QUICK START (3 STEPS)
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Generate Data
+   Home → "Generate New Data" → Choose patients → Generate
+
+2. Access Standardization
+   Data Quality → "🔄 Standardization" tab
+
+3. Apply Standardization
+   Click "🔄 Standardize All Detected Columns"
+
+
+📋 COLUMN TYPE DETECTION
+═══════════════════════════════════════════════════════════════════════════════
+
+Column Name Pattern              → Detected Type
+─────────────────────────────────────────────────────────────────────────────
+gender, sex, biological_sex      → Gender
+race, racial                     → Race
+ethnicity, ethnic                → Ethnicity
+encounter_class, visit_type      → Encounter Class
+marital_status, marital          → Marital Status
+state, state_code, st            → State
+active, is_, has_, flag          → Boolean
+
+
+🔄 STANDARDIZATION MAPPINGS
+═══════════════════════════════════════════════════════════════════════════════
+
+GENDER
+──────
+Input: female, f, woman, w, girl, FEMALE, Female
+Output: Female
+
+Input: male, m, man, boy, MALE, Male
+Output: Male
+
+Input: other, o, OTHER
+Output: Other
+
+Input: unknown, u, UNKNOWN, none, null, na
+Output: Unknown
+
+
+RACE
+────
+Input: white, caucasian, WHITE, Caucasian
+Output: White
+
+Input: black, african american, aa, BLACK
+Output: Black
+
+Input: hispanic, latino, latin, HISPANIC
+Output: Hispanic
+
+Input: asian, asian american, ASIAN
+Output: Asian
+
+Input: native american, american indian
+Output: Native American
+
+Input: pacific islander, hawaiian
+Output: Pacific Islander
+
+Input: middle eastern, north african
+Output: Middle Eastern
+
+Input: multiracial, mixed, MULTIRACIAL
+Output: Multiracial
+
+
+ETHNICITY
+─────────
+Input: hispanic, latino, latin, HISPANIC
+Output: Hispanic
+
+Input: non-hispanic, non hispanic, not hispanic
+Output: Non-Hispanic
+
+Input: other, OTHER
+Output: Other
+
+Input: unknown, UNKNOWN, none
+Output: Unknown
+
+
+ENCOUNTER CLASS
+───────────────
+Input: inpatient, ip, admission, INPATIENT
+Output: inpatient
+
+Input: outpatient, op, office visit, OUTPATIENT
+Output: outpatient
+
+Input: emergency, er, ed, EMERGENCY
+Output: emergency
+
+Input: urgent care, uc, URGENT CARE
+Output: urgent care
+
+Input: ambulatory, amb, AMBULATORY
+Output: ambulatory
+
+Input: telehealth, virtual, TELEHEALTH
+Output: telehealth
+
+Input: home health, hh, HOME HEALTH
+Output: home health
+
+
+MARITAL STATUS
+──────────────
+Input: married, m, MARRIED
+Output: Married
+
+Input: single, s, SINGLE
+Output: Single
+
+Input: divorced, d, DIVORCED
+Output: Divorced
+
+Input: widowed, w, WIDOWED
+Output: Widowed
+
+Input: domestic partnership, dp
+Output: Domestic Partnership
+
+Input: unknown, UNKNOWN, none
+Output: Unknown
+
+
+STATE (All 50 US States)
+────────────────────────
+Input: california, CA, ca, California
+Output: CA
+
+Input: texas, TX, tx, Texas
+Output: TX
+
+Input: new york, NY, ny, New York
+Output: NY
+
+(All 50 states supported)
+
+
+🔧 DATA CORRECTION FEATURES
+═══════════════════════════════════════════════════════════════════════════════
+
+Feature                  Input                    Output
+─────────────────────────────────────────────────────────────────────────────
+Case Fixing              john doe                 John Doe
+                         JOHN DOE                 John Doe
+                         jOhN dOe                 John Doe
+
+Whitespace Removal       " Female "               Female
+                         "  TX  "                 TX
+                         "  John Doe  "           John Doe
+
+Phone Formatting         2125551234               (212) 555-1234
+                         (212) 555-1234           (212) 555-1234
+                         212-555-1234             (212) 555-1234
+
+Zip Code Formatting      12345                    12345
+                         123456789                12345-6789
+                         12345-6789               12345-6789
+
+
+📊 TRANSFORMATION STATISTICS
+═══════════════════════════════════════════════════════════════════════════════
+
+Metric                   Description
+─────────────────────────────────────────────────────────────────────────────
+Column                   Name of the column being standardized
+Transformation           Type of standardization applied
+Original Unique          Number of unique values before standardization
+Standardized Unique      Number of unique values after standardization
+Values Changed           Count of values that were modified
+Original Nulls           Missing values before standardization
+Standardized Nulls       Missing values after standardization
+
+
+🎯 COMMON USE CASES
+═══════════════════════════════════════════════════════════════════════════════
+
+Use Case 1: Merging Data from Multiple Systems
+Problem: Different gender/race coding across systems
+Solution: Standardize all columns → All values consistent
+
+Use Case 2: Data Quality Audit
+Problem: Identify data quality issues
+Solution: Run standardization → Review statistics → See improvements
+
+Use Case 3: Preparing for Analytics
+Problem: Inconsistent values affecting visualizations
+Solution: Standardize → Fix formatting → Ready for analysis
+
+Use Case 4: ML Model Preparation
+Problem: Inconsistent categorical values affecting training
+Solution: Standardize → Reduce unique values → Better model performance
+
+
+🚀 WORKFLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Generate/Load Data
+   ↓
+2. Go to Data Quality → Standardization Tab
+   ↓
+3. View Detected Column Types
+   ↓
+4. Choose Action:
+   • Standardize All Detected Columns (recommended)
+   • Fix Case Inconsistencies
+   • Fix Whitespace
+   • Format Phone Numbers
+   • Format Zip Codes
+   ↓
+5. Review Transformation Summary
+   ↓
+6. View Before/After Comparison
+   ↓
+7. Save Processed Data (optional)
+
+
+📈 EXAMPLE RESULTS
+═══════════════════════════════════════════════════════════════════════════════
+
+BEFORE STANDARDIZATION (Gender Column):
+  Female: 450
+  female: 320
+  F: 180
+  f: 95
+  FEMALE: 45
+  Male: 380
+  male: 210
+  M: 120
+  m: 65
+  MALE: 35
+  Other: 50
+  Unknown: 50
+  Total Unique: 12
+
+AFTER STANDARDIZATION (Gender Column):
+  Female: 1090
+  Male: 810
+  Other: 50
+  Unknown: 50
+  Total Unique: 4
+
+RESULT: 12 unique values → 4 unique values (67% reduction)
+
+
+✅ FEATURES
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Automatic column type detection
+✓ Contextual value standardization
+✓ 7+ column types supported
+✓ 50+ input value variations
+✓ Case fixing (Title Case for names)
+✓ Whitespace removal
+✓ Phone number formatting
+✓ Zip code formatting
+✓ Detailed transformation logging
+✓ Before/after comparison visualizations
+✓ Reversible operations (can reset anytime)
+✓ Batch processing (standardize all at once)
+✓ Full Streamlit UI integration
+✓ API access for programmatic use
+✓ Comprehensive documentation
+
+
+🔗 RELATED DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════════════
+
+📚 DATA_STANDARDIZATION_GUIDE.md
+   Complete guide with examples, API reference, best practices
+
+✨ ✨_NEW_STANDARDIZATION_FEATURES.md
+   Overview of new features and capabilities
+
+🎯 🎯_COMPLETE_USER_GUIDE.md
+   Complete platform workflows and use cases
+
+
+💡 TIPS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Always review detected column types before standardizing
+2. Apply corrections in order: whitespace → case → standardize → format
+3. Check before/after comparison to understand changes
+4. Save processed data after standardization
+5. Use transformation summary to validate improvements
+6. Reset to raw data anytime if needed
+7. Combine with other data quality features (missing data, outliers)
+
+
+🎉 READY TO USE!
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Go to Data Quality page
+2. Click "🔄 Standardization" tab
+3. Click "🔄 Standardize All Detected Columns"
+4. Review results!
+
+Built for healthcare data quality! 🏥📊

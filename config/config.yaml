@@ -1,0 +1,62 @@
+# Healthcare Analytics Platform Configuration
+
+app:
+  name: "Healthcare Analytics Platform"
+  version: "1.0.0"
+  description: "End-to-end healthcare data analysis platform"
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  models_dir: "data/models"
+  
+  # Default data generation settings
+  default_patients: 1000
+  default_encounters_per_patient: 5
+  default_conditions_per_patient: 3
+  default_medications_per_patient: 4
+
+data_quality:
+  # Missing data thresholds
+  missing_threshold_warning: 0.1  # 10%
+  missing_threshold_critical: 0.3  # 30%
+  
+  # Outlier detection
+  iqr_multiplier: 1.5
+  zscore_threshold: 3.0
+  isolation_forest_contamination: 0.1
+  
+  # Domain-specific ranges
+  valid_ranges:
+    age: [0, 120]
+    bmi: [10, 70]
+    systolic_bp: [60, 250]
+    diastolic_bp: [40, 150]
+    heart_rate: [30, 200]
+    temperature: [35, 42]
+
+analytics:
+  # Cost analysis
+  high_cost_percentile: 90
+  
+  # Readmission
+  readmission_window_days: 30
+  
+  # Visualization
+  default_chart_height: 400
+  color_scheme: "plotly"
+
+ml_models:
+  # Model settings
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  
+  # Feature engineering
+  age_groups: [0, 18, 35, 50, 65, 120]
+  bmi_categories: ["Underweight", "Normal", "Overweight", "Obese"]
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"

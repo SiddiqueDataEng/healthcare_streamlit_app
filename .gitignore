@@ -1,0 +1,23 @@
+# ===== Auto Generated =====
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.pbix
+*.pbit
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+*.xlsx
+*.xls
+__pycache__/
+*.pyc
+*.pyo
+*.log
+venv/
+.env/
+github.bat
+Thumbs.db
+Desktop.ini
